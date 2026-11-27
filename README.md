@@ -8,7 +8,7 @@
 [![Security](https://img.shields.io/badge/Security-BCrypt-critical)](https://github.com/BcryptNet/bcrypt.net)
 [![UI](https://img.shields.io/badge/UI-Material%20Design%20XAML-008080)](http://materialdesigninxaml.net/)
 
-> **Carrengo** es una aplicación de escritorio empresarial desarrollada en C# y WPF (.NET 8) orientada a optimizar, digitalizar y centralizar el ciclo operativo de empresas de alquiler de vehículos automotores.
+> **Carrengo** es una aplicación estudiantil de escritorio empresarial desarrollada en C# y WPF (.NET 8)  alquiler de vehículos automotores.
 
 ---
 
@@ -35,9 +35,9 @@ En la industria de renta de automóviles, la pérdida de trazabilidad en las con
 
 ## ✨ Características Principales
 
-* 🔒 **Autenticación Robusta & Criptografía**: Hash y validación de credenciales con **BCrypt** (factor de costo 12).
+* 🔒 **Autenticación Robusta & Criptografía**: Hash y validación de credenciales con **BCrypt** 
 * 🛡️ **Seguridad Basada en Roles (RBAC Granular)**: Sistema de permisos por empleado para controlar visualización, edición, creación y eliminación en cada módulo.
-* 📈 **Dashboard Interactivo y Analítica**: Gráficos dinámicos con **LiveCharts** para monitorear rentas activas, estadísticas por marca/modelo y vehículos con mayor demanda.
+* 📈 **Dashboard Interactivo y Analítica**: Gráficos dinámicos con **LiveCharts** 
 * 📋 **Flujo Operativo de Inspección**: Registro detallado del estado del auto antes de la salida y tras la recepción (combustible, daños, kilometraje y observaciones).
 * 📄 **Generador de Reportes PDF**: Exportación automática de balances, rentas e inventario mediante **iTextSharp**, con visor integrado vía **Microsoft.Web.WebView2**.
 * 🎨 **Interfaz Moderna & UX Pulida**: Basada en los lineamientos de **Material Design**, fuentes Montserrat/Quicksand y soporte para estados de navegación reactivos.
@@ -49,7 +49,7 @@ En la industria de renta de automóviles, la pérdida de trazabilidad en las con
 | Capa / Componente | Tecnología | Propósito |
 | :--- | :--- | :--- |
 | **Lenguaje** | C# 12 (.NET 8.0 Windows) | Núcleo y lógica de negocio |
-| **Presentación (GUI)** | WPF (XAML) | Interfaz de usuario rica y fluida |
+| **Presentación (GUI)** | WPF (XAML) | Interfaz de usuario  |
 | **Estilos & UI Kit** | Material Design in XAML | Componentes visuales modernos |
 | **ORM / Acceso a Datos** | Entity Framework Core 9.0 | Mapeo objeto-relacional y consultas Linq |
 | **Motor de Base de Datos** | Microsoft SQL Server | Almacenamiento transaccional de datos |
