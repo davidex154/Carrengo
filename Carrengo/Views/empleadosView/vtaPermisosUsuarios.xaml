@@ -1,0 +1,874 @@
+﻿<Window x:Name="vtaPermisosUsuarios1" x:Class="Carrengo.Views.empleadosView.vtaPermisosUsuarios"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Carrengo.Views.empleadosView"
+        mc:Ignorable="d"
+        Title="vtaPermisosUsuarios" Height="650" Width="400"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStyle="None"
+        WindowStartupLocation="CenterScreen" KeyDown="vtaPermisosUsuarios1_KeyDown">
+    <Border Background="#F6F2EE"
+            CornerRadius="30,5,30,5"
+            BorderBrush="Orange"
+            BorderThickness="1.5,0,1.5,1">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+
+                <ColumnDefinition Width="20"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition/>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition Height="20"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Column="0"
+                    Grid.ColumnSpan="7"
+                    Background="Orange"
+                    CornerRadius="30,5,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="30"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Name="btnCerrar"
+                            Style="{DynamicResource BTNHEADERSTYLES}"
+                        Grid.Column="2"
+                        Width="25"
+                        Height="25"
+                        HorizontalAlignment="right"
+                        VerticalAlignment="top"
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        Cursor="Hand"
+                        Margin="0,3,5,0" Click="btnCerrar_Click">
+
+                        <Image Source="/scs/icons/closeWindow.png" 
+                        Cursor="Hand"
+                        />
+
+                    </Button>
+                </Grid>
+
+            </Border>
+
+            <TextBlock Text="Permisos del usuario"
+                        Grid.Column="1"
+                       Grid.ColumnSpan="4"
+                       Grid.Row="1"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="18"
+                        Foreground="Black"
+                        Margin="10,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+            <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                 Background="#EF9F53"
+                 BorderBrush="#EF9F53"
+                 Height="20"
+                 VerticalAlignment="Top"
+                 HorizontalAlignment="Right"
+                 Margin="0,5,10,0"
+                 Grid.Column="4"
+                 Grid.Row="1"
+                 Cursor="Hand"
+                 Width="40"
+                ToolTip="Resetear"
+                 x:Name="btnReset"
+                 Foreground="White" Click="btnReset_Click"
+                 >
+
+                <Image Source="/scs/icons/restore.png" />
+
+            </Button>
+            <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                  Background="#EF9F53"
+                  BorderBrush="#EF9F53"
+                  Height="20"
+                    
+                  VerticalAlignment="Top"
+                  HorizontalAlignment="Right"
+                  Margin="0,5,60,0"
+                  Grid.Column="3"
+                  Grid.ColumnSpan="2"
+                  Grid.Row="1"
+                  Cursor="Hand"
+                  Width="80"
+         
+                  x:Name="btnActualizar"
+                  Foreground="White" Click="btnActualizar_Click"
+             >
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="30"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Column="0"
+                               FontSize="11"
+                               Text="Actualizar"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                               TextAlignment="Center"
+                        FontStyle="Italic"/>
+                    <Image Grid.Column="1" 
+                           Margin="0,0,10,0" Source="/scs/icons/update.png" />
+                </Grid>
+                
+
+            </Button>
+
+
+            <!--#region vehiculos -->
+
+            <TextBlock Text="Gestion Vehiculos"
+                        Grid.Column="2"
+                       Grid.ColumnSpan="2"
+                       Grid.Row="2"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                        FontSize="14"
+                        Height="20"
+                        Foreground="Black"
+                        Margin="0,0,0,3"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+            <TextBlock Text="Acceder a ventana Vehiculos"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="3"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkVehiculosGestion"
+                      Grid.Row="3"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+            </CheckBox>
+
+
+
+            <TextBlock Text="Eliminar registros de Vehiculos"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="4"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkVehiculosEliminar"
+                      Grid.Row="4"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+            </CheckBox>
+
+
+            <!--#endregion-->
+
+
+            <!--#region Clientes -->
+
+            <TextBlock Text="Gestion Clientes"
+                       Grid.Column="2"
+                       Grid.ColumnSpan="2"
+                       Grid.Row="5"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                        FontSize="14"
+                        Height="20"
+                        Foreground="Black"
+                        Margin="0,0,0,3"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+            <TextBlock Text="Acceder a ventana Clientes"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="6"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkClientesGestion"
+                      Grid.Row="6"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+            </CheckBox>
+
+
+
+            <TextBlock Text="Editar registros de Clientes"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="7"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkClientesEditar"
+                      Grid.Row="7"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+
+
+            </CheckBox>
+
+
+
+
+            <TextBlock Text="Eliminar registros de Clientes"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="8"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkClientesEliminar"
+                      Grid.Row="8"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+
+            </CheckBox>
+
+
+
+
+            <!--#endregion-->
+
+
+            <!--#region Rentas -->
+
+            <TextBlock Text="Gestion Rentas"
+                       Grid.Column="2"
+                       Grid.ColumnSpan="2"
+                       Grid.Row="9"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                        FontSize="14"
+                        Height="20"
+                        Foreground="Black"
+                        Margin="0,0,0,3"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+            <TextBlock Text="Acceder a ventana Rentas"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="10"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkRentasGestion"
+                      Grid.Row="10"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+            </CheckBox>
+
+
+
+            <TextBlock Text="Editar registros de Rentas"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="11"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkRentasEditar"
+                      Grid.Row="11"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+
+
+            </CheckBox>
+
+
+
+
+            <TextBlock Text="Eliminar registros de Rentas"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="12"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkRentasEliminar"
+                      Grid.Row="12"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+
+            </CheckBox>
+
+
+
+
+            <!--#endregion-->
+
+
+            <!--#region Seguros -->
+
+            <TextBlock Text="Gestion Seguros"
+                       Grid.Column="2"
+                       Grid.ColumnSpan="2"
+                       Grid.Row="13"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                        FontSize="14"
+                        Height="20"
+                        Foreground="Black"
+                        Margin="0,0,0,3"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+            <TextBlock Text="Acceder total a Seguros"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="14"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkSegurosGestion"
+                      Grid.Row="14"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+            </CheckBox>
+            <!--#endregion-->
+
+
+            <!--#region Empleados -->
+
+            <TextBlock Text="Gestion Empleados"
+                       Grid.Column="2"
+                       Grid.ColumnSpan="2"
+                       Grid.Row="15"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                        FontSize="14"
+                        Height="20"
+                        Foreground="Black"
+                        Margin="0,0,0,3"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+            <TextBlock Text="Acceder a ventana Empleados"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="16"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkEmpleadosGestion"
+                      Grid.Row="16"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+            </CheckBox>
+
+
+
+            <TextBlock Text="Editar permisos de Empleados"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="17"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkEmpleadosPermisos"
+                      Grid.Row="17"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+
+
+            </CheckBox>
+
+
+
+
+            <TextBlock Text="Acceder a ventana Cargos"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="18"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="12.8"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkCargosGestion"
+                      Grid.Row="18"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+
+            </CheckBox>
+
+
+
+
+            <!--#endregion-->
+
+
+            <!--#region Inspecciones -->
+
+            <TextBlock Text="Gestion Inspecciones"
+                       Grid.Column="2"
+                       Grid.ColumnSpan="2"
+                       Grid.Row="19"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                        FontSize="14"
+                        Height="20"
+                        Foreground="Black"
+                        Margin="0,0,0,3"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+            <TextBlock Text="Acceder total a Inspecciones"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="20"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkInspeccionesGestion"
+                      Grid.Row="20"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+            </CheckBox>
+            <!--#endregion-->
+
+
+            <!--#region Inspecciones -->
+
+            <TextBlock Text="Gestion Reportes"
+                       Grid.Column="2"
+                       Grid.ColumnSpan="2"
+                       Grid.Row="21"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                        FontSize="14"
+                        Height="20"
+                        Foreground="Black"
+                        Margin="0,0,0,3"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+            <TextBlock Text="Acceder total a Reportes"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="22"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkInReportesGestion"
+                      Grid.Row="22"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+            </CheckBox>
+            <!--#endregion-->
+
+
+
+            <!--#region Inspecciones -->
+
+            <TextBlock Text="Gestion Proveedores"
+                       Grid.Column="2"
+                       Grid.ColumnSpan="2"
+                       Grid.Row="23"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                        FontSize="14"
+                        Height="20"
+                        Foreground="Black"
+                        Margin="0,0,0,3"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+            <TextBlock Text="Acceder total a Proveedores"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="3"
+                       Grid.Row="24"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="Black"
+                        Margin="0,0,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="Medium"
+                        FontStyle="Italic"/>
+
+
+
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkInProveedoresGestion"
+                      Grid.Row="24"
+                      Grid.Column="4"
+                      Grid.ColumnSpan="1"
+                      Height="18"
+                      Width="20"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,0"
+                      
+                      FontSize="12"
+                      FontFamily="/scs/fonts/#Montserrat"
+                      FontWeight="Medium"
+                      FontStyle="Italic" Cursor=""
+                      >
+
+            </CheckBox>
+            <!--#endregion-->
+
+
+
+
+
+
+
+        </Grid>
+
+    </Border>
+
+</Window>

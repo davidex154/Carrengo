@@ -1,0 +1,509 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" x:Class="Carrengo.Views.RentasView.vtaAgregarRenta"
+        mc:Ignorable="d"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        Title="Agregar Renta"
+        Height="550"
+        Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F6F2EE">
+
+    <!-- Borde principal con estilo similar al UserControl de Clientes -->
+    <Border
+        CornerRadius="0,0,10,0"
+        BorderThickness="5,1,5,5"
+        BorderBrush="#f1c84b"
+        Background="#F6F2EE"
+        Padding="0">
+
+        <Grid x:Name="gridPrincipal">
+
+            <!-- Definición de filas -->
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <!-- Título -->
+                <RowDefinition Height="*"/>
+                <!-- Contenido con scroll -->
+                <RowDefinition Height="60"/>
+                <!-- Botones -->
+            </Grid.RowDefinitions>
+
+            <!-- TÍTULO -->
+            <TextBlock
+                Text="Registro de Nueva Renta"
+                x:Name="lblPRINCIPAL"
+                Grid.Row="0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="30"
+                Foreground="Black"
+                FontFamily="/scs/fonts/#Montserrat"
+                FontWeight="Medium"
+                FontStyle="Italic"/>
+
+
+            <!-- SCROLL PRINCIPAL -->
+            <ScrollViewer Grid.Row="1"
+                          VerticalScrollBarVisibility="Auto"
+                          Margin="10,0,10,0">
+
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="20" VerticalAlignment="Top">
+
+                        <TextBlock Text="Cliente:" 
+                                   FontFamily="/scs/fonts/#Montserrat" 
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"/>
+                        <TextBox Style="{DynamicResource TextBoxStyle}"
+                                 x:Name="txtCliente"
+                                 Width="300"
+                                 Height="30"
+                                 IsReadOnly="True"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Tipo de Renta:" 
+                                   FontFamily="/scs/fonts/#Montserrat" 
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,40,0"/>
+                            <ComboBox Style="{DynamicResource ComboBoxStyleGeneral}"
+                                  x:Name="cmbTipoRenta"
+                                  Width="150"
+                                  Height="30" Margin="0,8"
+                                  SelectionChanged="cmbTipoRenta_SelectionChanged"
+                                      FontFamily="/scs/fonts/#Montserrat" 
+                                FontWeight="SemiBold"  FontSize="14" >
+                                <ComboBoxItem Content="Por Día" Tag="Dia" />
+                                <ComboBoxItem Content="Por Hora" Tag="Hora"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <TextBlock Text="Vehículo:" 
+                                   FontFamily="/scs/fonts/#Montserrat" 
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,0,0"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBox Style="{DynamicResource TextBoxStyle}"
+                                      x:Name="txtVehiculo"
+                                      Width="200"
+                                      Height="30"
+                                      Margin="40,0,5,0"
+                                     IsReadOnly="True"/>
+                            <Button x:Name="btnVerVehiculos"
+                                    Content="Ver Vehiculos"
+                                    FontSize="12"
+                                    Width="120"
+                                    Height="30"
+                                    Background="#f1c84b"
+                                    Foreground="Black"
+                                    FontFamily="/scs/fonts/#Montserrat"
+                                    FontWeight="SemiBold"
+                                    BorderBrush="#f1c84b"
+                                    Margin="10,0,0,1.5"
+                                    Cursor="Hand"
+                                    Click="btnVerVehiculos_Click"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="txtbPrecio"
+                           Text="Precio por Día:"
+                           FontFamily="/scs/fonts/#Montserrat"
+                           FontWeight="SemiBold"
+                           FontSize="16"
+                           FontStyle="Italic"
+                           Margin="0,10,0,0"/>
+                        <TextBox Style="{DynamicResource TextBoxStyle}"
+                             x:Name="txtPrecio"
+                             Width="300"
+                             Height="30"
+                             IsReadOnly="True"/>
+
+
+                        <TextBlock Text="Seguro:" 
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,0,0"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBox Style="{DynamicResource TextBoxStyle}"
+                                      x:Name="txtSeguro"
+                                      Width="200"
+                                      Height="30"
+                                      Margin="40,0,5,0"
+                                     IsReadOnly="True"/>
+                            <Button x:Name="btnVerSeguros"
+                                    Content="Ver Seguros"
+                                    FontSize="12"
+                                    Width="120"
+                                    Height="30"
+                                    Background="#f1c84b"
+                                    Foreground="Black"
+                                    FontFamily="/scs/fonts/#Montserrat"
+                                    FontWeight="SemiBold"
+                                    BorderBrush="#f1c84b"
+                                    Margin="10,0,0,1.5"
+                                    Cursor="Hand"
+                                    Click="btnVerSeguros_Click"/>
+                        </StackPanel>
+
+
+
+                        <TextBlock Text="Fecha de Inicio:"
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold"
+                                   FontSize="16"
+                                   FontStyle="Italic"
+                                   Margin="0,10,0,0"/>
+                        <DatePicker Style="{DynamicResource DatePickerStyleGeneral}" 
+                                    x:Name="dpInicio"
+                                    Width="300"
+                                    Height="30"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Hora Inicio:"
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold"
+                                   FontSize="16"
+                                   FontStyle="Italic"
+                                   Margin="0,10,50,0"/>
+                            <materialDesign:TimePicker x:Name="tmInicio"  Width="200"/>
+                        </StackPanel>
+
+
+                    </StackPanel>
+
+                    <!-- COLUMNA DERECHA -->
+                    <StackPanel Grid.Column="1" Margin="20" VerticalAlignment="Top">
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Hora Fin:"
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,60,15"/>
+                            <materialDesign:TimePicker x:Name="tmFin"  Width="200"/>
+                        </StackPanel>
+
+                        <TextBlock Text="Fecha de Fin:"
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"/>
+                        <DatePicker Style="{DynamicResource DatePickerStyleGeneral}" 
+                                    x:Name="dpFin"
+                                    Width="300"
+                                    Height="30"/>
+
+
+                        <TextBlock Text="Días/Horas Rentados:"
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,0,0"/>
+                        <TextBox Style="{DynamicResource TextBoxStyle}"
+                                     x:Name="txtDuracion"
+                                     Width="300"
+                                     Height="30"
+                                     IsReadOnly="True"/>
+
+                        <TextBlock Text="Subtotal:"
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,0,0"/>
+                        <TextBox Style="{DynamicResource TextBoxStyle}"
+                                     x:Name="txtSubtotal"
+                                     Width="300"
+                                     Height="30"
+                                     IsReadOnly="True"/>
+
+                        <TextBlock Text="Costo Seguro:"
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,0,0"/>
+                        <TextBox Style="{DynamicResource TextBoxStyle}"
+                                 x:Name="txtCostoSeguro"
+                                 Width="300"
+                                 Height="30"
+                                 IsReadOnly="True"/>
+
+
+
+                        <TextBlock Text="Total Estimado:"
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,0,0"/>
+                        <TextBox Style="{DynamicResource TextBoxStyle}"
+                                 x:Name="txtTotal"
+                                 Width="300"
+                                 Height="30"
+                                 IsReadOnly="True"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Tipo de Renta:" 
+                                   FontFamily="/scs/fonts/#Montserrat" 
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,40,0"/>
+                            <ComboBox Style="{DynamicResource ComboBoxStyleGeneral}"
+                                  x:Name="cmbEstado"
+                                  Width="150"
+                                  Height="30" Margin="0,8"
+                                  
+                                      FontFamily="/scs/fonts/#Montserrat" 
+                                FontWeight="SemiBold"  FontSize="14" >
+
+                                <ComboBoxItem Content="Reservado" />
+                                <ComboBoxItem Content="Activo" />
+                               
+
+                            </ComboBox>
+                        </StackPanel>
+
+
+                        <TextBlock Text="Observaciones Previas:"
+                                   FontFamily="/scs/fonts/#Montserrat"
+                                   FontWeight="SemiBold" FontSize="16" FontStyle="Italic"
+                                   Margin="0,10,0,0"/>
+                        <TextBox Style="{DynamicResource TextBoxStyle}"
+                                 x:Name="txtObservaciones"
+                                 Width="300"
+                                 Height="100"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto"/>
+
+
+                    </StackPanel>
+                    
+                    <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2" Grid.Row="1" x:Name="stckPago" >
+                        <!-- ===================== SECCIÓN DE PAGO ===================== -->
+                        <Border BorderBrush="#FF007ACC" 
+                            BorderThickness="1" 
+                            CornerRadius="5" 
+                            Padding="0" 
+                            Margin="0,0,0,0" Width="800" 
+                                >
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="10,10"  >
+                                    <TextBlock Text="💳 Detalles del Pago" 
+                                   FontWeight="Bold" 
+                                   FontSize="16" 
+                                   Margin="0,0,0,10"
+                                   Foreground="#FF007ACC"/>
+
+                                    <!-- Forma de Pago -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                        <TextBlock Text="Forma de Pago:" 
+                                       Width="130" 
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+                                        <ComboBox x:Name="cmbFormaPago" 
+                                          Width="170" 
+                                          Height="28"
+                                          SelectionChanged="cmbFormaPago_SelectionChanged">
+                                            <ComboBoxItem Content="Efectivo" IsSelected="True"/>
+                                            <ComboBoxItem Content="Tarjeta"/>
+                                            <ComboBoxItem Content="Transferencia"/>
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                    <!-- Tipo de Pago -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                        <TextBlock Text="Tipo de Pago:" 
+                                       Width="130" 
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+                                        <ComboBox x:Name="cmbTipoPagoDetalle" 
+                                              Width="170" 
+                                              Height="28">
+                                            <ComboBoxItem Content="Completo" IsSelected="True"/>
+                                            <ComboBoxItem Content="Anticipo"/>
+                                            <ComboBoxItem Content="Saldo Pendiente"/>
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                    <!-- Impuestos -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                        <TextBlock Text="Impuestos (%):" 
+                                           Width="130" 
+                                           VerticalAlignment="Center"
+                                           FontWeight="SemiBold"/>
+                                        <TextBox x:Name="txtImpuestos" 
+                                         Width="170" 
+                                         Height="28"
+                                         Text=""
+                                         TextChanged="txtImpuestos_TextChanged"
+                                         PreviewTextInput="SoloNumerosDecimal"
+                                         HorizontalContentAlignment="Right"/>
+                                    </StackPanel>
+
+                                    <!-- Descuento -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                        <TextBlock Text="Descuento ($):" 
+                                       Width="130" 
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+                                        <TextBox x:Name="txtDescuento" 
+                                     Width="170" 
+                                     Height="28"
+                                     Text=""
+                                     TextChanged="txtDescuento_TextChanged"
+                                     PreviewTextInput="SoloNumerosDecimal"
+                                     HorizontalContentAlignment="Right"/>
+                                    </StackPanel>
+
+                                    <!-- Promoción -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                        <TextBlock Text="Promoción:" 
+                                           Width="130" 
+                                           VerticalAlignment="Center"
+                                           FontWeight="SemiBold"/>
+                                        <TextBox x:Name="txtPromocion" 
+                                         Width="170" 
+                                         Height="28"
+                                         HorizontalContentAlignment="Left"/>
+                                    </StackPanel>
+
+
+
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Margin="10,10">
+                                    
+
+                                    <!-- Monto Recibido (Solo para Efectivo) -->
+                                    <StackPanel x:Name="pnlEfectivo" 
+                                                   Visibility="Visible">
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="Monto Recibido:" 
+                                                       Width="130" 
+                                                       VerticalAlignment="Center"
+                                                       FontWeight="SemiBold"/>
+                                            <TextBox x:Name="txtMontoRecibido" 
+                                                     Width="170" 
+                                                     Height="28"
+                                                     TextChanged="txtMontoRecibido_TextChanged"
+                                                     PreviewTextInput="SoloNumerosDecimal"
+                                                     HorizontalContentAlignment="Right"/>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                            <TextBlock Text="Cambio:" 
+                                               Width="130" 
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               Foreground="Green"/>
+                                            <TextBox x:Name="txtCambio" 
+                                                 Width="170" 
+                                                 Height="28"
+                                                 IsReadOnly="True"
+                                                 Background="#FFEFEFEF"
+                                                 FontWeight="Bold"
+                                                 Foreground="Green"
+                                                 HorizontalContentAlignment="Right"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Total Final -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,5">
+                                        <TextBlock Text="TOTAL A PAGAR:" 
+                                               Width="130" 
+                                               VerticalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="14"
+                                               Foreground="#FF007ACC"/>
+                                        <TextBox x:Name="txtTotalPagar" 
+                                             Width="170" 
+                                             Height="32"
+                                             IsReadOnly="True"
+                                             Background="#E3F2FD"
+                                             FontWeight="Bold"
+                                             FontSize="16"
+                                             Foreground="#FF007ACC"
+                                             HorizontalContentAlignment="Right"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+
+                </Grid>
+            </ScrollViewer>
+
+            <!-- BOTONES FINALES -->
+            <Grid Grid.Row="2">
+                <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                        x:Name="btnGuardar"
+                        Background="#EF9F53"
+                        BorderBrush="#EF9F53"
+                        Height="35"
+                        Width="150"
+                        Cursor="Hand"
+                        Foreground="White" 
+                        Click="btnGuardar_Click"
+                        HorizontalAlignment="Right"
+                        Margin="0,0,250,0">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Guardar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="15"
+                        FontStyle="Italic"
+                        />
+
+                </Button>
+                <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                        x:Name="btnActualizar"
+                        Background="#EF9F53"
+                        BorderBrush="#EF9F53"
+                        Height="35"
+                        Width="150"
+                        Cursor="Hand"
+                        Foreground="White" 
+                        Click="btnActualizar_Click"
+                        HorizontalAlignment="Right"
+                        Margin="0,0,250,0"
+                        Visibility="Collapsed">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Actualizar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="15"
+                        FontStyle="Italic"
+                        />
+                </Button>
+
+                <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                        x:Name="btnLimpiar"
+                        Background="#fadaa1"
+                        BorderBrush="#fadaa1"
+                        Height="35"
+                        Width="130"
+                        Cursor="Hand"
+                        Foreground="Black" 
+                        Click="btnLimpiar_Click"
+                        HorizontalAlignment="Right"
+                        Margin="0,0,80,0">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Limpiar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="15"
+                        FontStyle="Italic"/>
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

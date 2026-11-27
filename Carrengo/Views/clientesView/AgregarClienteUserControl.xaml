@@ -1,0 +1,564 @@
+﻿<UserControl x:Class="Carrengo.Views.clientesView.AgregarClienteUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Carrengo.Views.clientesView"
+             mc:Ignorable="d" 
+             d:DesignHeight="565" d:DesignWidth="925"
+             x:Name="ClienteControlUsuario"
+             >
+
+    <Border
+        CornerRadius="50,50,10,0"
+        BorderThickness="5,1,5,5"
+        BorderBrush="#f1c84b"
+        Background="#F6F2EE">
+
+        
+            <Grid x:Name="gridPrincipal">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <!-- Título fijo -->
+                <RowDefinition Height="*"/>
+                <!-- Área con scroll -->
+                <RowDefinition Height="55"/>
+                <!-- Botones fijos -->
+            </Grid.RowDefinitions>
+
+
+
+            
+
+                <!-- Título -->
+                <TextBlock
+                    x:Name="lblPRINCIPAL"
+                    Text="Gestión de Clientes"
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    Grid.ColumnSpan="8"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="30"
+                    Foreground="Black"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="Medium"
+                    FontStyle="Italic"/>
+
+                <!-- Botón Regresar -->
+                <Button Style="{DynamicResource ButtonStyleRegresar}" 
+                        x:Name="btnRegresar"
+                        Grid.Column="0"
+                        Grid.Row="0"
+                        Background="#fadaa1"
+                        BorderBrush="#fadaa1"
+                        Margin="0,7,30,0"
+                        VerticalAlignment="Top"
+                        Cursor="Hand"
+                        Width="100"
+                        HorizontalAlignment="Right"
+                        Height="30" 
+                        
+                        Click="btnRegresar_Click">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Regresar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="14"
+                        FontStyle="Italic"/>
+                </Button>
+
+            <ScrollViewer Grid.Row="1"
+                          VerticalScrollBarVisibility="Auto">
+                <Grid x:Name="gridCampos" Margin="0,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="250"/>
+                        
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="*"/>
+                        
+                        <ColumnDefinition Width="10"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <!-- Nombre -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Fecha Nacimiento -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Sexo -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- DUI -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Pasaporte -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Núm Licencia -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Venc Licencia -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Teléfono -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Tel Adicional -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Email -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Tipo Sangre -->
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Dirección -->
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="8"/>
+                        <!-- Padecimientos -->
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="10"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- PRIMERA COLUMNA -->
+
+                    <!-- Nombre -->
+                    <TextBlock
+                    Text="Nombre:"
+                    Grid.Column="1"
+                    Grid.Row="2"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                         x:Name="txtNombre"
+                         Grid.Column="2"
+                         Grid.Row="2"
+                         Width="250"
+                         FontFamily="/scs/fonts/#Montserrat"
+                         FontWeight="Normal"
+                         FontSize="16"
+                         VerticalAlignment="Center"
+                         Padding="5,4,5,0"/>
+
+                    <!-- Fecha Nacimiento -->
+                    <TextBlock
+                    Text="Fecha Nac.:"
+                    Grid.Column="1"
+                    Grid.Row="4"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <DatePicker Style="{DynamicResource DatePickerStyleGeneral}" 
+                            x:Name="dpFechaNacimiento"
+                            Grid.Column="2"
+                            Grid.Row="4"
+                            Width="250"
+                            FontFamily="/scs/fonts/#Montserrat"
+                            FontWeight="Normal"
+                            FontSize="15"
+                            Height="30"
+                            VerticalAlignment="Center"
+                            />
+
+                    <!-- Sexo -->
+                    <TextBlock
+                    Text="Sexo:"
+                    Grid.Column="1"
+                    Grid.Row="6"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <ComboBox Style="{DynamicResource ComboBoxStyleGeneral}"
+                          x:Name="cmbSexo"
+                          Grid.Column="2"
+                          Grid.Row="6"
+                          Width="250"
+                          FontFamily="/scs/fonts/#Montserrat"
+                          FontWeight="Normal"
+                          FontSize="16"
+                          Height="30"
+                          VerticalAlignment="Center"
+                          Padding="5,3,10,0">
+                        <ComboBoxItem Content="Masculino" Tag="M"/>
+                        <ComboBoxItem Content="Femenino" Tag="F"/>
+                    </ComboBox>
+
+                    <!-- DUI -->
+                    <TextBlock
+                    Text="DUI:"
+                    Grid.Column="1"
+                    Grid.Row="8"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                         x:Name="txtDUI"
+                         Grid.Column="2"
+                         Grid.Row="8"
+                         Width="250"
+                         FontFamily="/scs/fonts/#Montserrat"
+                         FontWeight="Normal"
+                         FontSize="16"
+                         VerticalAlignment="Center"
+                         Padding="5,4,5,0"
+                         MaxLength="15"/>
+
+                    <!-- Pasaporte -->
+                    <TextBlock
+                    Text="Pasaporte:"
+                    Grid.Column="1"
+                    Grid.Row="10"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                         x:Name="txtPasaporte"
+                         Grid.Column="2"
+                         Grid.Row="10"
+                         Width="250"
+                         FontFamily="/scs/fonts/#Montserrat"
+                         FontWeight="Normal"
+                         FontSize="16"
+                         VerticalAlignment="Center"
+                         Padding="5,4,5,0"
+                         MaxLength="30"/>
+
+                    <!-- Número Licencia -->
+                    <TextBlock
+                    Text="Núm. Licencia:"
+                    Grid.Column="1"
+                    Grid.Row="12"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                         x:Name="txtNumeroLicencia"
+                         Grid.Column="2"
+                         Grid.Row="12"
+                         Width="250"
+                         FontFamily="/scs/fonts/#Montserrat"
+                         FontWeight="Normal"
+                         FontSize="16"
+                         VerticalAlignment="Center"
+                         Padding="5,4,5,0"
+                         MaxLength="30" />
+
+                    <!-- Fecha Vencimiento Licencia -->
+                    <TextBlock
+                    Text="Venc. Licencia:"
+                    Grid.Column="1"
+                    Grid.Row="14"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <DatePicker Style="{DynamicResource DatePickerStyleGeneral}" 
+                            x:Name="dpVencimientoLicencia"
+                            Grid.Column="2"
+                            Grid.Row="14"
+                            Width="250"
+                            FontFamily="/scs/fonts/#Montserrat"
+                            FontWeight="Normal"
+                            FontSize="15"
+                            Height="30"
+                            VerticalAlignment="Center"
+                            />
+
+                    <!-- SEGUNDA COLUMNA -->
+
+                    <!-- Teléfono -->
+                    <TextBlock
+                    Text="Teléfono:"
+                    Grid.Column="4"
+                    Grid.Row="2"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                         x:Name="txtTelefono"
+                         Grid.Column="5"
+                         Grid.Row="2"
+                         Width="250"
+                         FontFamily="/scs/fonts/#Montserrat"
+                         FontWeight="Normal"
+                         FontSize="16"
+                         VerticalAlignment="Center"
+                         Padding="5,4,5,0"
+                         MaxLength="20"/>
+
+                    <!-- Teléfono Adicional -->
+                    <TextBlock
+                    Text="Tel. Adicional:"
+                    Grid.Column="4"
+                    Grid.Row="4"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                         x:Name="txtTelefonoAdicional"
+                         Grid.Column="5"
+                         Grid.Row="4"
+                         Width="250"
+                         FontFamily="/scs/fonts/#Montserrat"
+                         FontWeight="Normal"
+                         FontSize="16"
+                         VerticalAlignment="Center"
+                         Padding="5,4,5,0"
+                         MaxLength="20"/>
+
+                    <!-- Email -->
+                    <TextBlock
+                    Text="Email:"
+                    Grid.Column="4"
+                    Grid.Row="6"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                         x:Name="txtEmail"
+                         Grid.Column="5"
+                         Grid.Row="6"
+                         Width="250"
+                         FontFamily="/scs/fonts/#Montserrat"
+                         FontWeight="Normal"
+                         FontSize="16"
+                         VerticalAlignment="Center"
+                         Padding="5,4,5,0"
+                         MaxLength="100"/>
+
+                    <!-- Tipo Sangre -->
+                    <TextBlock
+                    Text="Tipo Sangre:"
+                    Grid.Column="4"
+                    Grid.Row="8"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <ComboBox Style="{DynamicResource ComboBoxStyleGeneral}"
+                          x:Name="cmbTipoSangre"
+                          Grid.Column="5"
+                          Grid.Row="8"
+                          Width="250"
+                          FontFamily="/scs/fonts/#Montserrat"
+                          FontWeight="Normal"
+                          FontSize="16"
+                          Height="30"
+                          VerticalAlignment="Center"
+                          Padding="5,3,10,0">
+                        <ComboBoxItem Content="O+"/>
+                        <ComboBoxItem Content="O-"/>
+                        <ComboBoxItem Content="A+"/>
+                        <ComboBoxItem Content="A-"/>
+                        <ComboBoxItem Content="B+"/>
+                        <ComboBoxItem Content="B-"/>
+                        <ComboBoxItem Content="AB+"/>
+                        <ComboBoxItem Content="AB-"/>
+                    </ComboBox>
+
+                    <!-- Dirección -->
+                    <TextBlock
+                    Text="Dirección:"
+                    Grid.Column="4"
+                    Grid.Row="10"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="0,5,0,0"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                         x:Name="txtDireccion"
+                         Grid.Column="5"
+                         Grid.Row="10"
+                         Grid.RowSpan="3"
+                         Width="250"
+                         Height="78"
+                         FontFamily="/scs/fonts/#Montserrat"
+                         FontWeight="Normal"
+                         FontSize="16"
+                         VerticalAlignment="Top"
+                         Padding="5,5,5,5"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         MaxLength="300"/>
+
+                    <!-- Padecimientos -->
+                    <TextBlock
+                    Text="Padecimientos:"
+                    Grid.Column="4"
+                    Grid.Row="14"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="0,5,0,0"
+                    FontFamily="/scs/fonts/#Montserrat"
+                    FontWeight="SemiBold"
+                    FontSize="16"
+                    FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                         x:Name="txtPadecimientos"
+                         Grid.Column="5"
+                         Grid.Row="14"
+                         Grid.RowSpan="3"
+                         Width="250"
+                         Height="78"
+                         FontFamily="/scs/fonts/#Montserrat"
+                         FontWeight="Normal"
+                         FontSize="16"
+                         VerticalAlignment="Top"
+                         Padding="5,5,5,5"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         MaxLength="500"/>
+
+                    <!-- Fecha del registro -->
+                    <TextBlock
+                            Text="Fecha Registro:"
+                        x:Name="txtbFechaRegistro"
+                            Grid.Column="1"
+                            Grid.Row="18"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontFamily="/scs/fonts/#Montserrat"
+                            FontWeight="SemiBold"
+                            FontSize="16"
+                            FontStyle="Italic"
+                        Visibility="Collapsed"/>
+                    <DatePicker Style="{DynamicResource DatePickerStyleGeneral}" 
+                            x:Name="dpFechaRegistro"
+                            Grid.Column="2"
+                            Grid.Row="18"
+                                
+                                HorizontalAlignment="Left"
+                            Width="250"
+                            FontFamily="/scs/fonts/#Montserrat"
+                            FontWeight="Normal"
+                            FontSize="16"
+                            Height="30"
+                            VerticalAlignment="Center"
+                            
+                                Visibility="Collapsed"/>
+
+                    <!-- SEGUNDA COLUMNA -->
+
+                </Grid>
+                
+                
+            </ScrollViewer>
+
+                <!-- Botones -->
+                <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                        x:Name="btnGuardar"
+                        Background="#EF9F53"
+                        BorderBrush="#EF9F53"
+                        Height="30"
+                        Width="130"
+                        Grid.Column="4"
+                        Grid.Row="2"
+                        Cursor="Hand"
+                        Foreground="White" 
+                        Click="btnGuardar_Click"
+                        HorizontalAlignment="Right"
+                        Margin="0,0,250,0">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Guardar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="15"
+                        FontStyle="Italic"/>
+                </Button>
+
+                <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                        x:Name="btnActualizar"
+                        Background="#EF9F53"
+                        BorderBrush="#EF9F53"
+                        Height="30"
+                        Width="130"
+                        Grid.Column="4"
+                        Grid.Row="2"
+                        Cursor="Hand"
+                        Foreground="White" 
+                        Click="btnActualizar_Click"
+                        HorizontalAlignment="Right"
+                        Visibility="Collapsed"
+                        Margin="0,0,250,0">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Actualizar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="15"
+                        FontStyle="Italic"/>
+                </Button>
+
+                <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                        x:Name="btnLimpiar"
+                        Background="#fadaa1"
+                        BorderBrush="#fadaa1"
+                        Height="30"
+                        Width="130"
+                        Grid.Column="0"
+                        Grid.Row="2"
+                        
+                        Cursor="Hand"
+                        Foreground="Black" 
+                        Click="btnLimpiar_Click"
+                        HorizontalAlignment="Right"
+                        Margin="0,0,80,0">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Limpiar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="15"
+                        FontStyle="Italic"/>
+                </Button>
+                <!--#endregion-->
+
+            </Grid>
+        
+    </Border>
+
+</UserControl>

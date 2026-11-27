@@ -1,0 +1,98 @@
+﻿<Window x:Class="Carrengo.Views.RentasView.agregarRentaConsultores.vtaBuscarVehiculo"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Carrengo.Views.RentasView.agregarRentaConsultores"
+        mc:Ignorable="d"
+       Title="Buscar Vehiculo"
+        Height="600" Width="700"
+        WindowStartupLocation="CenterOwner"
+        Background="#F6F2EE">
+
+    <Border CornerRadius="15" BorderThickness="2" BorderBrush="#f1c84b" Margin="10">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Título -->
+            <Border Grid.Row="0" BorderThickness="1" BorderBrush="LightGray" Padding="10">
+            <StackPanel Orientation=" Horizontal" >
+                <TextBlock Text="Seleccionar Vehiculos"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           FontFamily="/scs/fonts/#Montserrat"
+                           Margin="0,0,225,0"/>
+                <Image x:Name="imgVehiculos" Source="/scs/icons/adminICON.png" Width="100" Height="100"/>
+            </StackPanel>
+            </Border>
+
+            <!-- Buscador -->
+            <Border Grid.Row="1" BorderThickness="1.5" BorderBrush="LightGray" CornerRadius="25" Background="White" Margin="10">
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+                <TextBlock Text="🔎 Buscar:"
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           FontFamily="/scs/fonts/#Montserrat"
+                           Margin="0,0,10,0"/>
+                <TextBox x:Name="txtBuscar"
+                         Width="400"
+                         Height="35"
+                         FontSize="16"
+                         Padding="10,5"
+                         TextChanged="txtBuscar_TextChanged"
+                         ToolTip="Buscar por ID, tipo , cobertura o  costo"/>
+            </StackPanel>
+            </Border>
+            <!-- DataGrid -->
+            <DataGrid x:Name="gridVehiculos"
+                      Grid.Row="2"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      MouseDoubleClick="gridVehiculos_MouseDoubleClick" SelectedCellsChanged="mostrarImagen">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Placa" Binding="{Binding Placa}" Width="100"/>
+                    <DataGridTextColumn Header="Marca" Binding="{Binding Marca}" Width="120"/>
+                    <DataGridTextColumn Header="Modelo" Binding="{Binding Modelo}" Width="120"/>
+                    <DataGridTextColumn Header="Año" Binding="{Binding Anio}" Width="80"/>
+                    <DataGridTextColumn Header="Color" Binding="{Binding Color}" Width="100"/>
+                    <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="120"/>
+                    <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="100"/>
+                    <DataGridTextColumn Header="Precio por Dia" Binding="{Binding PrecioPorDia, StringFormat='C2'}" Width="120"/>
+                    <DataGridTextColumn Header="Precio por Hora" Binding="{Binding PrecioPorHora, StringFormat='C2'}" Width="120"/>
+
+                    <DataGridTextColumn Header="Kilometraje" Binding="{Binding Kilometraje}" Width="120"/>
+
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Botones -->
+            <StackPanel Grid.Row="3" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Right"
+                        Margin="0,15,0,0">
+                <Button Content="Seleccionar"
+                        Width="120"
+                        Height="35"
+                        Margin="0,0,10,0"
+                        Background="#27AE60"
+                        Foreground="White"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        Click="btnSeleccionar_Click"/>
+                <Button Content="Cancelar"
+                        Width="120"
+                        Height="35"
+                        Background="#E74C3C"
+                        Foreground="White"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        Click="btnCancelar_Click"/>
+            </StackPanel>
+
+        </Grid>
+    </Border>
+</Window>

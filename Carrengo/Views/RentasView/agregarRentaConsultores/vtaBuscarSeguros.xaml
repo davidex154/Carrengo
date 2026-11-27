@@ -1,0 +1,87 @@
+﻿<Window x:Class="Carrengo.Views.RentasView.agregarRentaConsultores.vtaBuscarSeguros"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Carrengo.Views.RentasView.agregarRentaConsultores"
+        mc:Ignorable="d"
+       Title="Buscar Seguros"
+        Height="500" Width="700"
+        WindowStartupLocation="CenterOwner"
+        Background="#F6F2EE">
+
+    <Border CornerRadius="15" BorderThickness="2" BorderBrush="#f1c84b" Margin="10">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Título -->
+            <TextBlock Text="Seleccionar Seguros"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       FontFamily="/scs/fonts/#Montserrat"
+                       Margin="0,0,0,20"/>
+
+            <!-- Buscador -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+                <TextBlock Text="🔎 Buscar:"
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           FontFamily="/scs/fonts/#Montserrat"
+                           Margin="0,0,10,0"/>
+                <TextBox x:Name="txtBuscarSeguro"
+                         Width="400"
+                         Height="35"
+                         FontSize="16"
+                         Padding="10,5"
+                         TextChanged="txtBuscarSeguro_TextChanged"
+                         ToolTip="Buscar por ID, tipo , cobertura o  costo"/>
+            </StackPanel>
+
+            <!-- DataGrid -->
+            <DataGrid x:Name="gridSeguros"
+                      Grid.Row="2"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      MouseDoubleClick="gridSeguros_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding IdSeguro}" Width="60"/>
+                    <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="120"/>
+                    <DataGridTextColumn Header="Costo" Binding="{Binding Costo}" Width="100"/>
+                    <DataGridTextColumn Header="Cobertura" Binding="{Binding Cobertura}" Width="250"/>
+                    <DataGridTextColumn Header="Descripcion" Binding="{Binding Descripcion}" Width="250"/>
+                    <DataGridTextColumn Header="N° Poliza" Binding="{Binding NumeroPoliza}" Width="150"/>
+
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Botones -->
+            <StackPanel Grid.Row="3" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Right"
+                        Margin="0,15,0,0">
+                <Button Content="Seleccionar"
+                        Width="120"
+                        Height="35"
+                        Margin="0,0,10,0"
+                        Background="#27AE60"
+                        Foreground="White"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        Click="btnSeleccionar_Click"/>
+                <Button Content="Cancelar"
+                        Width="120"
+                        Height="35"
+                        Background="#E74C3C"
+                        Foreground="White"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        Click="btnCancelar_Click"/>
+            </StackPanel>
+
+        </Grid>
+    </Border>
+</Window>

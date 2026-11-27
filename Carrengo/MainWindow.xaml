@@ -1,0 +1,797 @@
+﻿<Window x:Class="Carrengo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Carrengo"
+        mc:Ignorable="d"
+        
+        Title="Inicio" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        
+        WindowStyle="None"
+        AllowsTransparency="True" 
+        Background="Transparent" Cursor="" >
+
+
+
+    <Border CornerRadius="10"
+            Background="#FAFBFC">
+        <Grid Name="principal"
+              Background="Transparent">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="35"/>
+
+                <RowDefinition Height="*"/>
+
+            </Grid.RowDefinitions>
+
+
+            <!--#region HEADER-->
+            <Grid Name="header"
+                  Height="35"
+                  VerticalAlignment="Top"
+                  Background="Transparent"
+                  Grid.Column="0"
+                  Grid.ColumnSpan="2"
+                  >
+                <Border CornerRadius="10,10,0,0"
+                        Background="#EB8228"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="100"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!--#region Titulo -->
+                    <Image Source="/scs/icons/carrengoIMAGOTIPO2.png"
+                        
+                        Grid.Column="0"
+                        
+                        HorizontalAlignment="Left"
+
+                        Margin="0,0,0,0">
+
+
+
+                    </Image>
+                    <!--#endregion-->
+
+                    <!--#region Boton login -->
+                    <Button Style="{DynamicResource BTNHEADERSTYLES}"
+                            Name="btnCuenta"
+                            Grid.Column="1"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            
+                            Cursor="Hand"
+                            FontSize="15"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Foreground="Black"
+                            ToolTip="Cuenta Actual">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock x:Name="txtbCuenta"
+                                       Text="Login"
+                                       FontFamily="scs/fonts/#Montserrat"
+                                       FontStyle="Italic"
+                                       Foreground="Black"
+                                       FontSize="15"
+                                       Grid.Column="1"
+                                       HorizontalAlignment="Left"
+                                       VerticalAlignment="Center"
+                                       Margin="5,0,0,0"/>
+
+                            <Image Name="imgCuenta"
+                                   Grid.Column="0" 
+                                   Source="/scs/icons/userICON.png"
+                                />
+
+                        </Grid>
+
+
+
+
+
+
+                    </Button>
+                    <!--#endregion-->
+                    <!--REGION boton-minimizar -->
+
+                    <Button Name="btnMinimizar"
+                            Style="{DynamicResource BTNHEADERSTYLES}"
+                            Grid.Column="2"
+                            Width="25"
+                            Height="25"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="top"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            Cursor="Hand"
+                            Margin="5,3,0,0" Click="btnMinimizar_Click"
+                            >
+
+                        <Image Source="/scs/icons/minimizedWindow2.png" 
+                               Cursor="Hand"/>
+
+                    </Button>
+
+                    <!--#endregion-->
+
+                    <!--REGION boton-maximizar y restaurar -->
+
+                    <Button Name="btnMaximizarRestaurar"
+                            Style="{DynamicResource BTNHEADERSTYLES}"
+                        Grid.Column="2"
+                        Width="25"
+                        Height="25"
+                        HorizontalAlignment="center"
+                        VerticalAlignment="top"
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        Cursor="Hand"
+                        Margin="0,3,0,0" Click="btnMaximizarRestaurar_Click">
+
+                        <Image Name="imgMximizarRestaurar"
+                            Source="/scs/icons/fullScreen.png" 
+                            Cursor="Hand"/>
+
+                    </Button>
+
+                    <!--#endregion-->
+
+                    <!--REGION boton-cerrar -->
+
+                    <Button Name="btnCerrar"
+                                Style="{DynamicResource BTNHEADERSTYLES}"
+                            Grid.Column="2"
+                            Width="25"
+                            Height="25"
+                            HorizontalAlignment="right"
+                            VerticalAlignment="top"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            Cursor="Hand"
+                            Margin="0,3,5,0" Click="btnCerrar_Click">
+
+                        <Image Source="/scs/icons/closeWindow.png" 
+                            Cursor="Hand"
+                            />
+
+                    </Button>
+
+                    <!--#endregion-->
+
+                </Grid>
+
+            </Grid>
+            <!--#endregion-->
+
+
+            <!--#region CONTENIDO principal-->
+
+            <Grid Name="grdContent"
+                  Background="Transparent"
+                  VerticalAlignment="Stretch"
+                  HorizontalAlignment="Stretch"
+                
+                  
+                  
+                  Grid.Row="1"
+                  Margin="75,0,0,0"
+                  Panel.ZIndex="0"
+                  >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="454*"/>
+                    <RowDefinition Height="111*"/>
+                </Grid.RowDefinitions>
+                <!--PreviewMouseLeftButtonDown="PreviewMouseLeftButtonDownBG"-->
+
+                <Border CornerRadius="0,0,10,0"
+                    Background="#FBFBFC" Grid.RowSpan="2"
+                    />
+
+
+
+                <TextBlock Text="Carrengo"
+                       Foreground="Black"
+                       VerticalAlignment="Top"
+                       HorizontalAlignment="Center"
+                       FontSize="60"
+                       FontFamily="scs/fonts/#Montserrat"
+                       FontStyle="Italic"
+                           FontWeight="Regular" Margin="0,246,0,0"/>
+
+                <ContentControl x:Name="contenedorVistas"
+                                Margin="10,15,10,10" PreviewMouseLeftButtonDown="PreviewMouseLeftButtonDownBG" Grid.RowSpan="2"
+                                
+                                />
+
+
+            </Grid>
+
+            <!--#endregion -->
+
+            <!--#region SIDE BAR-->
+            <Grid Name="grdLogo"
+                  Background="Transparent"
+                  Width="75"
+                  HorizontalAlignment="Left"
+                  Margin="0,0,0,0"
+                  Grid.Row="1"
+                  
+                  Panel.ZIndex="1"
+                  
+                  >
+                <Border Background="#FBFBFC"
+                        CornerRadius="0,0,0,10"/>
+
+
+                <!--#region MENU-->
+                <StackPanel 
+                        Background="Transparent"
+                        VerticalAlignment="Top">
+
+
+                    <Grid Background="Transparent"
+                              VerticalAlignment="Top" 
+                              HorizontalAlignment="Left"
+                              Margin="0,0,0,0">
+                        <Border Background="Transparent"
+                                    CornerRadius="10">
+
+                            <Image Source="/scs/icons/carrengoIMAGOTIPO4.png"
+                                     Height="87"
+                                   
+                                   
+    />
+
+
+                        </Border>
+
+
+
+                    </Grid>
+
+
+
+                </StackPanel>
+                <Grid x:Name="grdMenu"
+                        Background="Transparent"
+                        Width="75"
+                        HorizontalAlignment="Left"
+                        Margin="0,51,0,0" Cursor="">
+
+                    <Border Background="#F09933"
+                            CornerRadius="0,25,0,10"/>
+
+                    <StackPanel
+                            Background="Transparent"
+                            VerticalAlignment="Top">
+
+                        <!--#region mostrar-ocultar-->
+
+                        <Grid Background="Transparent"
+                                          VerticalAlignment="top"
+                                          HorizontalAlignment="Right"
+                                          Margin="0,3,5,0">
+
+                            <ToggleButton x:Name="btnShowHide"
+        
+                                            Style="{DynamicResource TOGGLEBUTTONSTYLEMENU}" 
+                                              Width="30"
+                                              Height="30"
+                                              BorderBrush="Transparent" 
+                                              Checked="TBShow" 
+                                              Unchecked="TBHide"
+                                              Cursor="Hand"
+                                                   >
+                                <ToggleButton.Background>
+                                    <ImageBrush ImageSource="/scs/icons/menu.png"/>
+                                </ToggleButton.Background>
+
+                                <ToggleButton.Triggers>
+
+
+
+                                    <!--region ocultar menu-->
+                                    <EventTrigger RoutedEvent="ToggleButton.Unchecked">
+                                        <BeginStoryboard>
+                                            <Storyboard x:Name="hidePanel">
+                                                <DoubleAnimation Storyboard.TargetName="grdLogo"
+                                                                 Storyboard.TargetProperty="Width"
+                                                                 BeginTime="0:0:0"
+                                                                 From="200" To="75"
+                                                                 Duration="0:0:0:0.5"/>
+
+                                                <DoubleAnimation Storyboard.TargetName="grdMenu"
+                                                         Storyboard.TargetProperty="Width"
+                                                         BeginTime="0:0:0"
+                                                         From="200" To="75"
+                                                         Duration="0:0:0:0.5"/>
+
+                                                <ThicknessAnimation Storyboard.TargetName="grdMenu"
+                                                         Storyboard.TargetProperty="Margin"
+                                                         BeginTime="0:0:0"
+                                                         From="0,65,0,0" To="0,51,0,0"
+                                                         Duration="0:0:0:0.5"/>
+
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                    <!--#endregion-->
+
+                                    <!--#region mostrar menu -->
+
+                                    <EventTrigger RoutedEvent="ToggleButton.Checked">
+                                        <BeginStoryboard>
+                                            <Storyboard x:Name="showPanel">
+                                                <DoubleAnimation Storyboard.TargetName="grdLogo"
+                                                                 Storyboard.TargetProperty="Width"
+                                                                 BeginTime="0:0:0"
+                                                                 From="75" To="200"
+                                                                 Duration="0:0:0:0.5"/>
+
+                                                <DoubleAnimation Storyboard.TargetName="grdMenu"
+                                                                 Storyboard.TargetProperty="Width"
+                                                                 BeginTime="0:0:0"
+                                                                 From="75" To="200"
+                                                                 Duration="0:0:0:0.5"/>
+                                                <ThicknessAnimation Storyboard.TargetName="grdMenu"
+                                                                 Storyboard.TargetProperty="Margin"
+                                                                 BeginTime="0:0:0"
+                                                                 From="0,51,0,0" To="0,61,0,0"
+                                                                 Duration="0:0:0:0.5"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+
+                                    <!--#endregion-->
+                                </ToggleButton.Triggers>
+
+
+                            </ToggleButton>
+
+
+
+                        </Grid>
+
+                        <!--#endregion-->
+
+                        <!--#region LISTA BOTONES-->
+
+                        <ListView 
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                Margin="0,0,0,0"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+
+                            <!--#region BTN dashboard -->
+                            <ListViewItem Style="{DynamicResource ListViewItemListaMenuStyle}" 
+                                          Height="55"
+                                          x:Name="lstvDashboard">
+                                <Button Style="{DynamicResource btnListaMenu}"
+                                                        x:Name="btnDashboard"
+                                                        Height="50"
+                                                        Width="200"
+                                                        HorizontalAlignment="Left"
+                                                        Cursor="Hand"
+                                                        Background="Transparent"
+                                                        BorderBrush="Transparent"
+                                        ToolTip="DashBoard" Click="btnDashboard_Click">
+                                    <Grid Width="200">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Grid.Column="0"
+                                                       Width="40"
+                                                       HorizontalAlignment="center"
+                                                       Source="/scs/icons/dashboard.png"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                           Text="Dashboard"
+                                                           FontFamily="scs/fonts/#Montserrat"
+                                                           FontStyle="Italic"
+                                                           FontWeight="Medium"
+                       
+                                                           FontSize="18"
+                                                           VerticalAlignment="Center"
+                                                           HorizontalAlignment="Left"
+                                                           Margin="7,0,0,0" Cursor=""
+                                                           />
+
+                                    </Grid>
+
+                                </Button>
+                            </ListViewItem>
+
+                            <!--#endregion-->
+
+
+                            <!--#region BTN Rentas -->
+                            <ListViewItem Style="{DynamicResource ListViewItemListaMenuStyle}" 
+                                          Height="55"
+                                          x:Name="lstvRentas">
+                                <Button Style="{DynamicResource btnListaMenu}"
+                                             x:Name="btnRentas"
+                                             Height="50"
+                                             Width="200"
+                                             HorizontalAlignment="Left"
+                                             Cursor="Hand"
+                                             Background="Transparent"
+                                             BorderBrush="Transparent"
+                                        ToolTip="Rentas" Click="btnRentas_Click">
+                                    <Grid Width="200">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Grid.Column="0"
+                                                                        Width="40"
+                                                                        HorizontalAlignment="center"
+                                                                        Source="/scs/icons/rentas.png"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                                            Text="Rentas"
+                                                                            FontFamily="scs/fonts/#Montserrat"
+                                                                            FontStyle="Italic"
+                                                                            FontWeight="Medium"
+                       
+                                                                            FontSize="18"
+                                                                            VerticalAlignment="Center"
+                                                                            HorizontalAlignment="Left"
+                                                                            Margin="7,0,0,0" Cursor=""
+                                                                            />
+
+                                    </Grid>
+
+                                </Button>
+                            </ListViewItem>
+
+                            <!--#endregion-->
+
+                            <!--#region BTN vehiculos -->
+                            <ListViewItem Style="{DynamicResource ListViewItemListaMenuStyle}" 
+                                          Height="55"
+                                          x:Name="lstvVehiculos">
+                                <Button Style="{DynamicResource btnListaMenu}"
+                                              x:Name="btnVehiculos"
+                                              Height="50"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              Cursor="Hand"
+                                              Background="Transparent"
+                                              BorderBrush="Transparent"
+                                        ToolTip="Vehiculos" Click="btnVehiculos_Click">
+                                    <Grid Width="200">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Grid.Column="0"
+                                             Width="40"
+                                             HorizontalAlignment="center"
+                                             Source="/scs/icons/vehiculos.png"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                 Text="Vehiculos"
+                                                 FontFamily="scs/fonts/#Montserrat"
+                                                 FontStyle="Italic"
+                                                 FontWeight="Medium"
+                       
+                                                 FontSize="18"
+                                                 VerticalAlignment="Center"
+                                                 HorizontalAlignment="Left"
+                                                 Margin="7,0,0,0" Cursor=""
+                                                 />
+
+                                    </Grid>
+
+                                </Button>
+                            </ListViewItem>
+
+                            <!--#endregion-->
+
+                            <!--#region BTN Clientes -->
+                            <ListViewItem Style="{DynamicResource ListViewItemListaMenuStyle}"
+                                          Height="55"
+                                          x:Name="lstvClientes">
+                                <Button Style="{DynamicResource btnListaMenu}"
+                                              x:Name="btnClientes"
+                                              Height="50"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              Cursor="Hand"
+                                              Background="Transparent"
+                                        ToolTip="Clientes"
+                                              BorderBrush="Transparent" Click="btnClientes_Click">
+                                    <Grid Width="200">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Grid.Column="0"
+                                             Width="40"
+                                             HorizontalAlignment="center"
+                                             Source="/scs/icons/clientes.png"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                 Text="Clientes"
+                                                 FontFamily="scs/fonts/#Montserrat"
+                                                 FontStyle="Italic"
+                                                 FontWeight="Medium"
+                       
+                                                 FontSize="18"
+                                                 VerticalAlignment="Center"
+                                                 HorizontalAlignment="Left"
+                                                 Margin="7,0,0,0" Cursor=""
+                                                 />
+
+                                    </Grid>
+
+                                </Button>
+                            </ListViewItem>
+
+                            <!--#endregion-->
+
+
+                            <!--#region BTn Inspecciones -->
+                            <ListViewItem Style="{DynamicResource ListViewItemListaMenuStyle}" 
+                                          Height="55"
+                                          x:Name="lstvInspecciones">
+                                <Button Style="{DynamicResource btnListaMenu}"
+                                              x:Name="btnInspecciones"
+                                              Height="50"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              Cursor="Hand"
+                                              Background="Transparent"
+                                              BorderBrush="Transparent"
+                                        ToolTip="Inspecciones" Click="btnInspecciones_Click">
+                                    <Grid Width="200">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Grid.Column="0"
+                                             Width="40"
+                                             HorizontalAlignment="center"
+                                             Source="/scs/icons/inspecciones.png"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                 Text="Inspecciones"
+                                                 FontFamily="scs/fonts/#Montserrat"
+                                                 FontStyle="Italic"
+                                                 FontWeight="Medium"
+                       
+                                                 FontSize="18"
+                                                 VerticalAlignment="Center"
+                                                 HorizontalAlignment="Left"
+                                                 Margin="7,0,0,0" Cursor=""
+                                                 />
+
+                                    </Grid>
+
+                                </Button>
+                            </ListViewItem>
+
+                            <!--#endregion-->
+
+
+                            <!--#region BTN Empleados -->
+                            <ListViewItem Style="{DynamicResource ListViewItemListaMenuStyle}" 
+                                          Height="55"
+                                          x:Name="lstvEmpleados">
+                                <Button Style="{DynamicResource btnListaMenu}"
+                                              x:Name="btnEnmpleados"
+                                              Height="50"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              Cursor="Hand"
+                                              Background="Transparent"
+                                              BorderBrush="Transparent"
+                                        ToolTip="Empleados"
+                                        Click="btnEnmpleados_Click">
+                                    <Grid Width="200">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Grid.Column="0"
+                                             Width="40"
+                                             HorizontalAlignment="center"
+                                             Source="/scs/icons/empleados.png" Cursor=""/>
+
+                                        <TextBlock Grid.Column="1"
+                                                 Text="Empleados"
+                                                 FontFamily="scs/fonts/#Montserrat"
+                                                 FontStyle="Italic"
+                                                 FontWeight="Medium"
+                       
+                                                 FontSize="18"
+                                                 VerticalAlignment="Center"
+                                                 HorizontalAlignment="Left"
+                                                 Margin="7,0,0,0" Cursor=""
+                                                 />
+
+                                    </Grid>
+
+                                </Button>
+                            </ListViewItem>
+
+                            <!--#endregion-->
+
+
+                            <!--#region BTN Rentas -->
+                            <ListViewItem Style="{DynamicResource ListViewItemListaMenuStyle}" 
+                                          Height="55"
+                                          x:Name="lstvReportes">
+                                <Button Style="{DynamicResource btnListaMenu}"
+                                              x:Name="btnReportes"
+                                              Height="50"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              Cursor="Hand"
+                                              Background="Transparent"
+                                              BorderBrush="Transparent"
+                                        ToolTip="Reportes"
+                                        Click="btnReportes_Click">
+                                    <Grid Width="200">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Grid.Column="0"
+                                             Width="40"
+                                             HorizontalAlignment="center"
+                                             Source="/scs/icons/informes.png"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                 Text="Reportes"
+                                                 FontFamily="scs/fonts/#Montserrat"
+                                                 FontStyle="Italic"
+                                                 FontWeight="Medium"
+                       
+                                                 FontSize="18"
+                                                 VerticalAlignment="Center"
+                                                 HorizontalAlignment="Left"
+                                                 Margin="7,0,0,0" Cursor=""
+                                                 />
+
+                                    </Grid>
+
+                                </Button>
+                            </ListViewItem>
+
+                            <!--#endregion-->
+
+                            <!--#region BTN Proveedores -->
+                            <ListViewItem Style="{DynamicResource ListViewItemListaMenuStyle}" 
+                                          Height="55"
+                                          x:Name="lstvProveedores">
+                                <Button Style="{DynamicResource btnListaMenu}"
+                                              x:Name="btnProveedores"
+                                              Height="50"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              Cursor="Hand"
+                                              Background="Transparent"
+                                              BorderBrush="Transparent"
+                                        ToolTip="Proveedores" Click="btnProveedores_Click">
+                                    <Grid Width="200">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Grid.Column="0"
+                                             Width="40"
+                                             HorizontalAlignment="center"
+                                             Source="/scs/icons/supplier.png"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                 Text="Proveedores"
+                                                 FontFamily="scs/fonts/#Montserrat"
+                                                 FontStyle="Italic"
+                                                 FontWeight="Medium"
+                       
+                                                 FontSize="18"
+                                                 VerticalAlignment="Center"
+                                                 HorizontalAlignment="Left"
+                                                 Margin="7,0,0,0" Cursor=""
+                                                 />
+
+                                    </Grid>
+
+                                </Button>
+                            </ListViewItem>
+
+                            <!--#endregion-->
+
+
+
+
+
+                            <!--#region BTN cerrarSecion -->
+                            <ListViewItem Style="{DynamicResource ListViewItemListaMenuStyle}" 
+                                          Height="40"
+                                          Margin="0,0,0,0">
+                                <Button Style="{DynamicResource btnListaMenu}"
+                                              x:Name="btnCerrarSesion"
+                                              Height="35"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              Cursor="Hand"
+                                              Background="Transparent"
+                                              BorderBrush="Transparent" 
+                                        ToolTip="Cerrar Sesion"
+                                        Click="btnCerrarSesion_Click">
+                                    <Grid Width="200">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55"/>
+
+                                        </Grid.ColumnDefinitions>
+                                        <Image Grid.Column="0"
+                                             Width="30"
+                                             HorizontalAlignment="Left"
+                                               Margin="0,0,0,0"
+                                             Source="/scs/icons/logout.png"/>
+
+
+
+                                    </Grid>
+
+                                </Button>
+                            </ListViewItem>
+
+                            <!--#endregion-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        </ListView>
+                        <!--#endregion-->
+
+                    </StackPanel>
+
+
+                </Grid>
+
+
+                <!--#endregion-->
+
+
+            </Grid>
+
+            <!--#endregion-->
+
+
+
+
+
+        </Grid>
+    </Border>
+
+</Window>

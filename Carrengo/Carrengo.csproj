@@ -1,0 +1,132 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Icons\ICONO.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Icons\ICON.ico" />
+    <None Remove="scs\fonts\Montserrat-Italic-VariableFont_wght.ttf" />
+    <None Remove="scs\fonts\Montserrat-VariableFont_wght.ttf" />
+    <None Remove="scs\fonts\Quicksand-VariableFont_wght.ttf" />
+    <None Remove="scs\icons\adminICON.png" />
+    <None Remove="scs\icons\carrengoIMAGOTIPO2.png" />
+    <None Remove="scs\icons\carrengoIMAGOTIPO3.png" />
+    <None Remove="scs\icons\carrengoIMAGOTIPO4.png" />
+    <None Remove="scs\icons\clientes.png" />
+    <None Remove="scs\icons\closeWindow.png" />
+    <None Remove="scs\icons\consult.png" />
+    <None Remove="scs\icons\dashboard.png" />
+    <None Remove="scs\icons\delete.png" />
+    <None Remove="scs\icons\edit.png" />
+    <None Remove="scs\icons\empleados.png" />
+    <None Remove="scs\icons\endRenta.png" />
+    <None Remove="scs\icons\fullScreen.png" />
+    <None Remove="scs\icons\home.png" />
+    <None Remove="scs\icons\informes.png" />
+    <None Remove="scs\icons\inspecciones.png" />
+    <None Remove="scs\icons\key.png" />
+    <None Remove="scs\icons\login.png" />
+    <None Remove="scs\icons\logout.png" />
+    <None Remove="scs\icons\menu.png" />
+    <None Remove="scs\icons\minimizedWindow.png" />
+    <None Remove="scs\icons\minimizedWindow2.png" />
+    <None Remove="scs\icons\normalScreen.png" />
+    <None Remove="scs\icons\rentas.png" />
+    <None Remove="scs\icons\restore.png" />
+    <None Remove="scs\icons\supplier.png" />
+    <None Remove="scs\icons\update.png" />
+    <None Remove="scs\icons\userICON.png" />
+    <None Remove="scs\icons\vehiculos.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Icons\ICONO.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
+    <PackageReference Include="iTextSharp" Version="5.5.13.4" />
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
+    <PackageReference Include="MaterialDesignColors" Version="2.0.0" />
+    <PackageReference Include="MaterialDesignThemes" Version="4.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3595.46" />
+    <PackageReference Include="PdfiumViewer" Version="2.13.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Icons\ICON.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="scs\icons\consult.png" />
+    <Resource Include="scs\icons\delete.png" />
+    <Resource Include="scs\icons\edit.png" />
+    <Resource Include="scs\icons\empleados.png" />
+    <Resource Include="scs\icons\endRenta.png" />
+    <Resource Include="scs\icons\inspecciones.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="scs\fonts\Montserrat-Italic-VariableFont_wght.ttf" />
+    <Resource Include="scs\fonts\Montserrat-VariableFont_wght.ttf" />
+    <Resource Include="scs\fonts\Quicksand-VariableFont_wght.ttf" />
+    <Resource Include="scs\icons\adminICON.png" />
+    <Resource Include="scs\icons\carrengoImagotipo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="scs\icons\carrengoIMAGOTIPO2.png" />
+    <Resource Include="scs\icons\carrengoIMAGOTIPO3.png" />
+    <Resource Include="scs\icons\carrengoIMAGOTIPO4.png" />
+    <Resource Include="scs\icons\clientes.png" />
+    <Resource Include="scs\icons\closeWindow.png" />
+    <Resource Include="scs\icons\dashboard.png" />
+    <Resource Include="scs\icons\fullScreen.png" />
+    <Resource Include="scs\icons\home.png" />
+    <Resource Include="scs\icons\informes.png" />
+    <Resource Include="scs\icons\key.png" />
+    <Resource Include="scs\icons\login.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="scs\icons\logout.png" />
+    <Resource Include="scs\icons\menu.png" />
+    <Resource Include="scs\icons\minimizedWindow.png" />
+    <Resource Include="scs\icons\minimizedWindow2.png" />
+    <Resource Include="scs\icons\normalScreen.png" />
+    <Resource Include="scs\icons\rentas.png" />
+    <Resource Include="scs\icons\restore.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="scs\icons\supplier.png" />
+    <Resource Include="scs\icons\update.png" />
+    <Resource Include="scs\icons\userICON.png" />
+    <Resource Include="scs\icons\vehiculos.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+</Project>

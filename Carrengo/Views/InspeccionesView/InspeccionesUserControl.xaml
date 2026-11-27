@@ -1,0 +1,330 @@
+﻿<UserControl x:Class="Carrengo.Views.InspeccionesView.InspeccionesUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Carrengo.Views.InspeccionesView"
+             mc:Ignorable="d" 
+             d:DesignHeight="565" d:DesignWidth="925"
+             Background="Transparent">
+
+    <Border CornerRadius="50,50,10,0"
+            BorderThickness="5,1,5,5"
+            BorderBrush="#f1c84b"
+            Background="#F6F2EE">
+
+        <Grid x:Name="grdUserControlInspecciones">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition Width="20"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="15"/>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="15"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="20"/>
+            </Grid.RowDefinitions>
+
+            <!-- TÍTULO CON DEGRADADO SUTIL -->
+            <Border Grid.Column="0" 
+                    Grid.Row="0" 
+                    Grid.ColumnSpan="6"
+                    Background="#FFF9F0"
+                    CornerRadius="45,45,0,0"
+                    BorderBrush="#f1c84b"
+                    BorderThickness="0,0,0,2">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Título -->
+                    <StackPanel Grid.Column="0" 
+                                VerticalAlignment="Center" 
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal">
+
+                        <!-- Icono decorativo -->
+                        <Border Width="40" Height="40" 
+                                Background="#f1c84b" 
+                                CornerRadius="20"
+                                Margin="0,0,15,0">
+                            <TextBlock Text="🔍" 
+                                       FontSize="22" 
+                                       HorizontalAlignment="Center" 
+                                       VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel>
+                            <TextBlock Text="Gestión de Inspecciones"
+                                       
+                                       FontSize="28"
+                                       Foreground="#2C3E50"
+                                       FontFamily="/scs/fonts/#Montserrat"
+                                       FontWeight="SemiBold"
+                                       FontStyle="Normal"/>
+
+                            <TextBlock Text="Control y seguimiento de vehículos"
+                                       FontSize="12"
+                                       HorizontalAlignment="Center"
+                                       Foreground="#7F8C8D"
+                                       FontFamily="/scs/fonts/#Montserrat"
+                                       FontWeight="Normal"
+                                       Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- BTN Regresar  -->
+                    <Button Style="{DynamicResource ButtonStyleRegresar}" 
+                            x:Name="btRegresar"
+                            Grid.Column="1"
+                            Background="#ECF0F1"
+                            BorderBrush="#BDC3C7"
+                            BorderThickness="1"
+                            Margin="0,0,20,0"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            Width="110"
+                            Height="35"
+                            Click="btRegresar_Click">
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="←" 
+                                       FontSize="16" 
+                                       Margin="0,0,5,0"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="Regresar"
+                                       FontFamily="/scs/fonts/#Montserrat"
+                                       FontWeight="SemiBold"
+                                       FontSize="14"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- BARRA DE BÚSQUEDA Y ACCIONES -->
+            <Border Grid.Row="2" 
+                    Grid.Column="1" 
+                    Grid.ColumnSpan="4"
+                    Background="White"
+                    CornerRadius="22"
+                    Padding="15,8">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Etiqueta de búsqueda -->
+                    <TextBlock Text="🔎 Buscar:"
+                               Grid.Column="0"
+                               FontFamily="/scs/fonts/#Montserrat"
+                               FontSize="15"
+                               FontWeight="Medium"
+                               Foreground="#34495E"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+
+                    <!-- TextBox de búsqueda mejorado -->
+                    <Border Grid.Column="1" 
+                            Background="#F8F9FA"
+                            BorderBrush="#DEE2E6"
+                            BorderThickness="1"
+                            CornerRadius="5,35,5,35"
+                            Padding="15,0,15,0">
+
+                        <TextBox Style="{DynamicResource TextBoxStyleBuscador}"
+                                 x:Name="txtBuscar"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Text=""
+                                 TextAlignment="Left"
+                                 FontFamily="/scs/fonts/#Montserrat"
+                                 FontWeight="Normal"
+                                 FontSize="15"
+                                 Padding="0,8"
+                                 TextChanged="buscando"
+                                 ToolTip="Buscar por ID Inspección, ID Renta, Tipo o Empleado"/>
+                    </Border>
+
+                    <!-- Filtro por tipo -->
+                    <StackPanel Grid.Column="2"
+                                >
+                        <TextBlock Text="🔎 Filtrar por Tipo:"
+                           Grid.Column="0"
+                           FontFamily="/scs/fonts/#Montserrat"
+                           FontSize="15"
+                           FontWeight="Medium"
+                           Foreground="#34495E"
+                           VerticalAlignment="Center"
+                           Margin="10,0,10,2"/>
+                        <ComboBox Style="{DynamicResource ComboBoxStyleGeneral}"
+                              x:Name="cmbFiltroTipo"
+                              
+                              Width="140"
+                              
+                              Margin="15,0,15,0"
+                              FontFamily="/scs/fonts/#Montserrat"
+                              FontSize="14"
+                              ToolTip="Filtrar por tipo de inspección"
+                              SelectionChanged="cmbFiltroTipo_SelectionChanged">
+
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Botón Agregar rediseñado -->
+                    <Button Style="{DynamicResource ButtonStyleAgregar-Guardar}" 
+                            x:Name="btnAgregarInspeccion"
+                            Grid.Column="3"
+                            Background="#f1c84b"
+                            BorderBrush="#f1c84b"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Width="180"
+                            Height="36"
+                            Foreground="White"
+                            Click="btnAgregarInspeccion_Click">
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="+" 
+                                       FontSize="18" 
+                                       FontWeight="Bold"
+                                       Margin="0,0,8,3"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="Nueva Inspección"
+                                       FontFamily="/scs/fonts/#Montserrat"
+                                       FontWeight="SemiBold"
+                                       FontSize="14"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- DATAGRID MODERNO -->
+            <Border Grid.Row="4"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="4"
+                    Background="White"
+                    CornerRadius="15"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1">
+                <DataGrid Style="{DynamicResource DataGridStyle}"
+                      ColumnHeaderStyle="{DynamicResource DataGridStyleColumns}"
+                      CellStyle="{DynamicResource DataGridStyleCells}"
+                      Grid.Row="4"
+                      Grid.Column="1"
+                      Grid.ColumnSpan="4"
+                      x:Name="gridInspeccionesData"
+                      AutoGenerateColumns="False"
+                      Background="#FBFBFC"
+                      CanUserAddRows="False"
+                      CanUserResizeColumns="True"
+                      CanUserResizeRows="False"
+                      CanUserSortColumns="False"
+                      RowBackground="Transparent"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#f1c84b"
+                      CanUserDeleteRows="False"
+                      MaxWidth="1500"
+                      Margin="10">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="ID" MinWidth="50" IsReadOnly="True" Binding="{Binding IdInspeccion}"/>
+                        <DataGridTextColumn Header="ID Renta" IsReadOnly="True" MinWidth="70" Binding="{Binding IdRenta}"/>
+                        <DataGridTextColumn Header="Tipo" IsReadOnly="True" MinWidth="90" Binding="{Binding Tipo}"/>
+                        <DataGridTextColumn Header="Fecha" IsReadOnly="True" MinWidth="130" Binding="{Binding FechaInspeccion, StringFormat='dd/MM/yyyy HH:mm'}"/>
+                        <DataGridTextColumn Header="Inspector" IsReadOnly="True" MinWidth="120" Binding="{Binding Nombre}"/>
+                        <DataGridTextColumn Header="Combustible" IsReadOnly="True" MinWidth="80" Binding="{Binding Combustible}"/>
+                        <DataGridTextColumn Header="Kilometraje" IsReadOnly="True" MinWidth="80" Binding="{Binding Kilometraje}"/>
+
+                        <DataGridTemplateColumn Header="Opciones del administrador"
+                                            MinWidth="180" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid MinWidth="180">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Button Grid.Column="0"
+                                            Style="{DynamicResource ButtonStyGridds}"
+                                            x:Name="btnConsultar" 
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Background="LightGreen"
+                                            BorderBrush="LightGreen"
+                                            Cursor="Hand"
+                                            Width="20"
+                                            Height="20"
+                                            CommandParameter="{Binding IdInspeccion}"
+                                            ToolTip="Consultar" Click="btnConsultar_Click">
+                                            <Image Source="/scs/icons/consult.png"/>
+                                        </Button>
+
+                                        <Button Grid.Column="1"
+                                            Style="{DynamicResource ButtonStyGridds}"
+                                            x:Name="btnEditar"
+                                            CommandParameter="{Binding IdInspeccion}"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Background="Yellow"
+                                            BorderBrush="Yellow"
+                                            Cursor="Hand"
+                                            Width="20"
+                                            Height="20" Click="btnEditar_Click"
+                                            ToolTip="Editar">
+                                            <Image Source="/scs/icons/edit.png"/>
+                                        </Button>
+
+                                        <Button Grid.Column="2"
+                                            Style="{DynamicResource ButtonStyGridds}"
+                                            x:Name="btnEliminar"
+                                            CommandParameter="{Binding IdInspeccion}"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Background="Red"
+                                            BorderBrush="Red"
+                                            Cursor="Hand"
+                                            Width="20"
+                                            Height="20" Click="btnEliminar_Click"
+                                            ToolTip="Eliminar">
+                                            <Image Source="/scs/icons/delete.png"/>
+                                        </Button>
+
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+
+            </Border>
+
+        </Grid>
+
+    </Border>
+
+</UserControl>

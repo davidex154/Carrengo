@@ -1,0 +1,374 @@
+﻿<UserControl x:Class="Carrengo.Views.empleadosView.AgregarEmpleadoUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Carrengo.Views.empleadosView"
+             mc:Ignorable="d" 
+             d:DesignHeight="565" d:DesignWidth="925"
+             x:Name="EmpleadoControlUsuario">
+
+
+    <Border
+        CornerRadius="50,50,10,0"
+            BorderThickness="5,1,5,5"
+            BorderBrush="#f1c84b"
+            Background="#F6F2EE">
+
+        <Grid x:Name="gridPrincipal">
+        
+            <!--#region columnas y filas -->
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="225"/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="20"/>
+            </Grid.ColumnDefinitions>
+            
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition />
+                <RowDefinition Height="20"/>
+                <RowDefinition/>
+                <RowDefinition Height="20"/>
+                <RowDefinition/>
+                <RowDefinition Height="20"/>
+                <RowDefinition/>
+                <RowDefinition Height="20"/>
+                <RowDefinition/>
+                <RowDefinition Height="20"/>
+                <RowDefinition/>
+                <RowDefinition Height="20"/>
+                <RowDefinition />
+                <RowDefinition Height="20"/>
+                <RowDefinition/>
+                <RowDefinition Height="20"/>
+                <RowDefinition/>
+                <RowDefinition Height="20"/>
+                <RowDefinition/>
+              
+            </Grid.RowDefinitions>
+            <!--#endregion-->
+
+            <!--#region titulo -->
+            <TextBlock
+                x:Name="lblPRINCIPAL"
+            Text="Gestion de Empleados"
+            Grid.Column="2"
+            Grid.Row="0"
+            Grid.ColumnSpan="3"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            FontSize="30"
+            Foreground="Black"
+            Margin="0,0,0,0"
+            FontFamily="/scs/fonts/#Montserrat"
+            FontWeight="Medium"
+            FontStyle="Italic"
+            >
+
+            </TextBlock>
+
+            <!--#endregion-->
+            
+            <!--#region principal txt y demas -->
+            
+            <Button Style="{DynamicResource ButtonStyleRegresar}" x:Name="btRegresar"
+                Grid.Column="5"
+                Grid.Row="0"
+                Background="#fadaa1"
+                BorderBrush="#fadaa1"
+                Margin="0,7,10,0"
+                VerticalAlignment="Top"
+                Cursor="Hand"
+                Width="100"
+                HorizontalAlignment="Right"
+                Height="30" Click="btRegresar_Click"
+        
+                >
+
+                        <TextBlock
+                HorizontalAlignment="Center"
+                 Text="Regresar"
+                 TextAlignment="Left"
+                FontFamily="/scs/fonts/#Montserrat"
+                FontWeight="SemiBold"
+                FontSize="14"
+                FontStretch="Medium"
+                FontStyle="Italic"
+                />
+
+            </Button>
+            
+            <TextBlock
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                 Text="Nombre:"
+                 TextAlignment="Left"
+                FontFamily="/scs/fonts/#Montserrat"
+                FontWeight="SemiBold"
+                FontSize="18"
+                FontStretch="Medium"
+                FontStyle="Italic"
+                Grid.Column="1"
+                Grid.Row="3"
+                />
+            <TextBox Style="{DynamicResource TextBoxStyle}" x:Name="txtNombre"
+                     
+                     Grid.Column="2"
+                     Grid.Row="3"
+                     Width="223"
+                      FontFamily="/scs/fonts/#Montserrat"
+                     FontWeight="Normal"
+                     FontSize="18"
+                     FontStretch="Normal"
+                     Text=""
+                     Margin="0,2,0,3"
+                     VerticalAlignment="Center"
+                     Padding="1,4,10,0"
+                     />
+
+            <TextBlock
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                 Text="Cargo:"
+                 TextAlignment="Left"
+                FontFamily="/scs/fonts/#Montserrat"
+                FontWeight="SemiBold"
+                FontSize="18"
+                FontStretch="Medium"
+                FontStyle="Italic"
+                Grid.Column="1"
+                Grid.Row="5"
+                />
+            <ComboBox Style="{DynamicResource ComboBoxStyleGeneral}"
+                     x:Name="cmbCargo"
+                    
+                     Grid.Column="2"
+                     Grid.Row="5"
+                     Width="223"
+                      FontFamily="/scs/fonts/#Montserrat"
+                     FontWeight="Normal"
+                     FontSize="18"
+                     FontStretch="Normal"
+                     Height="30"
+                     Margin="0,2,0,3"
+                     
+                     Padding="2,3,10,0"
+                     >
+                
+            </ComboBox>
+
+            
+            <TextBlock
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                 Text="Fecha Nac:"
+                 TextAlignment="Left"
+                FontFamily="/scs/fonts/#Montserrat"
+                FontWeight="SemiBold"
+                FontSize="18"
+                FontStretch="Medium"
+                FontStyle="Italic"
+                Grid.Column="1"
+                Grid.Row="7"
+                />
+            <DatePicker Style="{DynamicResource DatePickerStyleGeneral}" 
+                     x:Name="dpDate"
+                     
+                     Grid.Column="2"
+                     Grid.Row="7"
+                     Width="223"
+                      FontFamily="/scs/fonts/#Montserrat"
+                     FontWeight="Normal"
+                     FontSize="18"
+                     FontStretch="Normal"
+                     Height="30"
+                     Margin="0,2,0,3"
+                     VerticalAlignment="Center"
+                     Padding="1,4,0,0"
+                     />
+
+
+            <TextBlock
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                 Text="Usuario:"
+                 TextAlignment="Left"
+                FontFamily="/scs/fonts/#Montserrat"
+                FontWeight="SemiBold"
+                FontSize="18"
+                FontStretch="Medium"
+                FontStyle="Italic"
+                Grid.Column="1"
+                Grid.Row="9"
+                />
+            <TextBox Style="{DynamicResource TextBoxStyle}"
+                     x:Name="txtUsuario"
+                     
+                     Grid.Column="2"
+                     Grid.Row="9"
+                     Width="223"
+                      FontFamily="/scs/fonts/#Montserrat"
+                     FontWeight="Normal"
+                     FontSize="18"
+                     FontStretch="Normal"
+                     Text=""
+                     Margin="0,2,0,3"
+                     VerticalAlignment="Center"
+                     Padding="1,4,10,0"
+                     />
+
+
+            <TextBlock
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                 Text="Contraseña:"
+                 TextAlignment="Left"
+                FontFamily="/scs/fonts/#Montserrat"
+                FontWeight="SemiBold"
+                FontSize="18"
+                FontStretch="Medium"
+                FontStyle="Italic"
+                Grid.Column="1"
+                Grid.Row="11"
+                />
+            <TextBox Style="{DynamicResource TextBoxStyle}"
+                     x:Name="txtPsswd"
+                     
+                     Grid.Column="2"
+                     Grid.Row="11"
+                     Width="223"
+                      FontFamily="/scs/fonts/#Montserrat"
+                     FontWeight="Normal"
+                     FontSize="18"
+                     FontStretch="Normal"
+                     Text=""
+                     Margin="0,2,0,3"
+                     VerticalAlignment="Center"
+                     Padding="1,4,10,0"
+                     />
+
+            <TextBlock
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                 Text="Activo:"
+                 TextAlignment="Left"
+                FontFamily="/scs/fonts/#Montserrat"
+                FontWeight="SemiBold"
+                FontSize="18"
+                FontStretch="Medium"
+                FontStyle="Italic"
+                Grid.Column="1"
+                Grid.Row="13"
+                />
+            <CheckBox Style="{DynamicResource CheckBoxStyleLOGIN}" 
+                      x:Name="chkActivo"
+                  Grid.Row="13"
+                  Grid.Column="2"
+                  
+                  Height="20"
+                  Width="150"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Margin="0,0,0,0"
+                  Content="Activo"
+                  FontSize="18"
+                      Padding="5,-2,0,0"
+                  FontFamily="/scs/fonts/#Montserrat"
+                  FontWeight="Medium"
+                  FontStyle="Italic" Cursor=""
+                  >
+
+            </CheckBox>
+
+
+
+
+
+            <!--#endregion-->
+
+            <!--#region boton cargos-->
+
+            <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                    Background="#EF9F53"
+                    BorderBrush="#EF9F53"
+                    Height="30"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Right"
+                    Margin="0,0,10,0"
+                    Grid.Column="4"
+                    Grid.Row="15"
+                    Cursor="Hand"
+                    Width="150"
+                    
+                    x:Name="btnGuardar"
+                    Foreground="White" Click="btnGuardar_Click"
+                    >
+                
+            <TextBlock
+                     HorizontalAlignment="Center"
+                      Text="Guardar"
+                      TextAlignment="Left"
+                     FontFamily="/scs/fonts/#Montserrat"
+                     FontWeight="SemiBold"
+                     FontSize="16"
+                     FontStretch="Medium"
+                     FontStyle="Italic"
+             />
+
+
+
+            </Button>
+
+
+            <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                    Background="#EF9F53"
+                    BorderBrush="#EF9F53"
+                    Height="30"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Right"
+                    Margin="0,0,10,0"
+                    Grid.Column="4"
+                    Grid.Row="15"
+                    Cursor="Hand"
+                    Width="150"
+                    
+                    x:Name="btnActualizar"
+                    Foreground="White" Click="btnActualizar_Click"
+                    Visibility="Collapsed"
+                    >
+
+                <TextBlock
+                     HorizontalAlignment="Center"
+                      Text="Actualizar"
+                      TextAlignment="Left"
+                     FontFamily="/scs/fonts/#Montserrat"
+                     FontWeight="SemiBold"
+                     FontSize="16"
+                     FontStretch="Medium"
+                     FontStyle="Italic"
+             />
+
+
+
+            </Button>
+
+
+
+            <!--#endregion-->
+
+
+
+        </Grid>
+
+        
+
+
+    </Border>
+    
+</UserControl>

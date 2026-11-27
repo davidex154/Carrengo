@@ -1,0 +1,337 @@
+﻿<Window x:Class="Carrengo.Views.Proveedores.vtaAgregarProveedor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Carrengo.Views.Proveedores"
+        mc:Ignorable="d"
+        Title="Agregar Proveedor"                         
+             Height="500" Width="650"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner">
+
+    <Border
+        CornerRadius="0,0,10,0"
+        BorderThickness="5,1,5,5"
+        BorderBrush="#f1c84b"
+        Background="#F6F2EE">
+
+        <Grid x:Name="gridPrincipal">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="55"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock
+                x:Name="lblPRINCIPAL"
+                Text="Gestión de Proveedores"
+                Grid.Column="0"
+                Grid.Row="0"
+                Grid.ColumnSpan="8"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="30"
+                Foreground="Black"
+                FontFamily="/scs/fonts/#Montserrat"
+                FontWeight="Medium"
+                FontStyle="Italic"/>
+
+            
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <Grid x:Name="gridCamposProveedor" Margin="0,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="250"/>
+
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="140"/>
+                        
+                        <ColumnDefinition Width="*"/>
+
+                        <ColumnDefinition Width="10"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35" />
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35" />
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35" />
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35" />
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35" />
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="35" />
+                        <RowDefinition Height="10"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock
+                        Text="Nombre Empresa:"
+                        Grid.Column="1"
+                        Grid.Row="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="16"
+                        FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                             x:Name="txtNombreEmpresa"
+                             Grid.Column="2"
+                             Grid.Row="0"
+                             Width="250"
+                             FontFamily="/scs/fonts/#Montserrat"
+                             FontWeight="Normal"
+                             FontSize="16"
+                             VerticalAlignment="Center"
+                             Padding="5,4,5,0"
+                             MaxLength="100"/>
+
+                    <TextBlock
+                        Text="Nombre contacto:"
+                        Grid.Column="1"
+                        Grid.Row="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="16"
+                        FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                             x:Name="txtNombreContacto"
+                             Grid.Column="2"
+                             Grid.Row="2"
+                             Width="250"
+                             FontFamily="/scs/fonts/#Montserrat"
+                             FontWeight="Normal"
+                             FontSize="16"
+                             VerticalAlignment="Center"
+                             Padding="5,4,5,0"
+                             MaxLength="100"/>
+
+                    <TextBlock
+                        Text="Teléfono:"
+                        Grid.Column="1"
+                        Grid.Row="4"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="16"
+                        FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                             x:Name="txtTelefonoProveedor"
+                             Grid.Column="2"
+                             Grid.Row="4"
+                             Width="250"
+                             FontFamily="/scs/fonts/#Montserrat"
+                             FontWeight="Normal"
+                             FontSize="16"
+                             VerticalAlignment="Center"
+                             Padding="5,4,5,0"
+                             MaxLength="20"/>
+
+                    <TextBlock
+                        Text="Tipo Servicio:"
+                        Grid.Column="1"
+                        Grid.Row="6"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="16"
+                        FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                             x:Name="txtTipoServicio"
+                             Grid.Column="2"
+                             Grid.Row="6"
+                             Width="250"
+                             FontFamily="/scs/fonts/#Montserrat"
+                             FontWeight="Normal"
+                             FontSize="16"
+                             VerticalAlignment="Center"
+                             Padding="5,4,5,0"
+                             MaxLength="100"/>
+
+                    <DatePicker Style="{DynamicResource DatePickerStyleGeneral}" 
+                                x:Name="dpFechaRegistroProveedor"
+                                Grid.Column="2"
+                                Grid.Row="12"
+                                Width="250"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Visibility="Collapsed"/>
+
+                    <TextBlock
+                        Text="Email:"
+                        Grid.Column="1"
+                        Grid.Row="8"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="16"
+                        FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                             x:Name="txtEmailProveedor"
+                             Grid.Column="2"
+                             Grid.Row="8"
+                             Width="250"
+                             FontFamily="/scs/fonts/#Montserrat"
+                             FontWeight="Normal"
+                             FontSize="16"
+                             VerticalAlignment="Center"
+                             Padding="5,4,5,0"
+                             MaxLength="100"/>
+
+                    <TextBlock
+                        Text="Dirección:"
+                        Grid.Column="1"
+                        Grid.Row="10"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Margin="0,5,0,0"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="16"
+                        FontStyle="Italic"/>
+                    <TextBox Style="{DynamicResource TextBoxStyle}" 
+                             x:Name="txtDireccionProveedor"
+                             Grid.Column="2"
+                             Grid.Row="10"
+                             Grid.RowSpan="6"
+                             Width="250"
+                             Height="115"
+                             FontFamily="/scs/fonts/#Montserrat"
+                             FontWeight="Normal"
+                             FontSize="16"
+                             VerticalAlignment="Top"
+                             Padding="5,5,5,5"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             MaxLength="300"/>
+
+                    <!-- Fecha del registro -->
+                    <TextBlock
+                            Text="Fecha Registro:"
+                        x:Name="txtbFechaRegistro"
+                            Grid.Column="1"
+                            Grid.Row="16"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontFamily="/scs/fonts/#Montserrat"
+                            FontWeight="SemiBold"
+                            FontSize="16"
+                            FontStyle="Italic"
+                        Visibility="Collapsed"/>
+                    <DatePicker Style="{DynamicResource DatePickerStyleGeneral}" 
+                            x:Name="dpFechaRegistro"
+                            Grid.Column="2"
+                            Grid.Row="16"
+                                
+                                HorizontalAlignment="Left"
+                            Width="250"
+                            FontFamily="/scs/fonts/#Montserrat"
+                            FontWeight="Normal"
+                            FontSize="16"
+                            Height="30"
+                            VerticalAlignment="Center"
+                            
+                                Visibility="Collapsed"/>
+
+                    <!-- SEGUNDA COLUMNA -->
+
+
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Botones -->
+            <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                        x:Name="btnGuardar"
+                        Background="#EF9F53"
+                        BorderBrush="#EF9F53"
+                        Height="30"
+                        Width="130"
+                        Grid.Column="4"
+                        Grid.Row="2"
+                        Cursor="Hand"
+                        Foreground="White" 
+                        Click="btnGuardar_Click"
+                        HorizontalAlignment="Right"
+                        Margin="0,0,250,0">
+                <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Guardar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="15"
+                        FontStyle="Italic"/>
+            </Button>
+
+            <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                        x:Name="btnActualizar"
+                        Background="#EF9F53"
+                        BorderBrush="#EF9F53"
+                        Height="30"
+                        Width="130"
+                        Grid.Column="4"
+                        Grid.Row="2"
+                        Cursor="Hand"
+                        Foreground="White" 
+                        Click="btnActualizar_Click"
+                        HorizontalAlignment="Right"
+                        Visibility="Collapsed"
+                        Margin="0,0,250,0">
+                <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Actualizar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="15"
+                        FontStyle="Italic"/>
+            </Button>
+
+            <Button Style="{DynamicResource BTNHEADER-LOGINSTYLES}" 
+                        x:Name="btnLimpiar"
+                        Background="#fadaa1"
+                        BorderBrush="#fadaa1"
+                        Height="30"
+                        Width="130"
+                        Grid.Column="0"
+                        Grid.Row="2"
+                        
+                        Cursor="Hand"
+                        Foreground="Black" 
+                        Click="btnLimpiar_Click"
+                        HorizontalAlignment="Right"
+                        Margin="0,0,80,0">
+                <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Limpiar"
+                        FontFamily="/scs/fonts/#Montserrat"
+                        FontWeight="SemiBold"
+                        FontSize="15"
+                        FontStyle="Italic"/>
+            </Button>
+            <!--#endregion-->
+        </Grid>
+    </Border>
+    </Window>
