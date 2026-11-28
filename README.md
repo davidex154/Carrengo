@@ -152,15 +152,15 @@ El script de inicialización incluye un usuario con privilegios de Administrador
 
 ## 📸 Capturas de Pantalla
 
-*(Agrega aquí capturas de pantalla de la aplicación para hacer el repositorio aún más visual)*
+*(falta agregar)*
 
 | Iniciar Sesión | Dashboard General |
 | :---: | :---: |
-| *(Captura de Login)* | *(Captura de Dashboard con Gráficas)* |
+| *(Captura de Login)* | ** |
 
 | Gestión de Rentas | Generación de Reportes PDF |
 | :---: | :---: |
-| *(Captura de Rentas)* | *(Captura de Reportes con WebView2)* |
+| *(Captura de Rentas)* | ** |
 
 ---
 
